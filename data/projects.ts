@@ -308,7 +308,7 @@ export const projects: Project[] = [
     featured: false,
     order: 5,
     summary:
-      "A drone-based NDVI imaging system for environmental health monitoring, integrating a Raspberry Pi with CNN-based analysis.",
+      "A drone-based system pairing Raspberry Pi imaging and autonomous flight routing with CNN analysis of RGB imagery — using NDVI and leaf-area metrics to flag tree stress and wildfire risk.",
     results: ["Built and integrated a full drone-to-CNN monitoring pipeline"],
     capabilities: [
       "Computer vision",
@@ -387,6 +387,49 @@ export const projects: Project[] = [
       challenges: EDIT_PLACEHOLDER,
       results:
         "Selected as a state finalist in the Samsung Solve for Tomorrow competition and received more than $2,500 in technology.",
+      reflection: EDIT_PLACEHOLDER,
+    },
+  },
+  {
+    slug: "cotrade",
+    title: "CoTrade",
+    category: "Artificial Intelligence & Software",
+    role: "Cloud Architect & Project Lead",
+    dates: "January 2026 — Present",
+    accent: "cobalt",
+    featured: false,
+    order: 7,
+    summary:
+      "A React and Amazon Bedrock (Nova Pro) app that scores congressional stock trades by sentiment — built as Cloud Architect and Project Lead with UCLA's AWS Cloud Club.",
+    results: ["Built end-to-end with React and Amazon Bedrock (Nova Pro)"],
+    capabilities: [
+      "React",
+      "Amazon Bedrock / LLMs",
+      "Cloud architecture",
+      "Sentiment analysis",
+    ],
+    gallery: [
+      // EDIT: add to /public/images/cotrade/
+      {
+        src: "/images/cotrade/placeholder-1.svg",
+        alt: "CoTrade app placeholder",
+        isPlaceholder: true,
+      },
+    ],
+    documents: [],
+    links: [],
+    caseStudy: {
+      problem:
+        "Congressional stock trades are public but hard to interpret at a glance — surfacing the sentiment behind them makes the signal legible.",
+      role: "Cloud Architect & Project Lead (UCLA AWS Cloud Club).",
+      team: EDIT_PLACEHOLDER,
+      process:
+        "Built a React front end backed by Amazon Bedrock (Nova Pro) to score congressional stock trades by sentiment, translating raw disclosures into a readable signal.",
+      technicalApproach:
+        "React application wired to Amazon Bedrock (Nova Pro) for sentiment scoring, deployed on AWS cloud infrastructure.",
+      decisions: EDIT_PLACEHOLDER,
+      challenges: EDIT_PLACEHOLDER,
+      results: EDIT_PLACEHOLDER,
       reflection: EDIT_PLACEHOLDER,
     },
   },

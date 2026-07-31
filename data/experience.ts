@@ -43,15 +43,16 @@ export const experience: ExperienceEntry[] = [
     role: "Data Engineering Intern",
     dates: "January 2026 — June 2026",
     summary:
-      "Developed and maintained data pipelines integrating diverse data sources, improving data accessibility and supporting machine-learning workflows for AI-driven neurodevelopmental assessment tools.",
+      "Designed the data architecture and backend collection behind AI-driven neurodevelopmental assessment tools, working inside a secure, HIPAA-conscious environment.",
     highlights: [
-      // EDIT: add specific tools, datasets, or measurable outcomes once shareable.
+      "Designed a scalable data architecture — a star schema for patient and test records, with optimized wide tables for high-volume EEG, ECG, and EMG data",
+      "Built and tested a Go REST API streaming IoT device-health metrics into an Oracle database for reliable backend collection",
     ],
     capabilities: [
-      "Data engineering",
-      "ML infrastructure",
+      "Backend engineering",
+      "Data architecture",
+      "REST APIs (Go)",
       "Healthcare technology",
-      "Interdisciplinary systems",
     ],
     images: [],
   },
@@ -61,12 +62,12 @@ export const experience: ExperienceEntry[] = [
     role: "Data Analytics Consulting Intern",
     dates: "June 2023 — June 2024",
     summary:
-      "Developed pricing-optimization and product-performance dashboards for multiple clients, translating large datasets into decisions that shaped pricing and product placement. Analyzed large datasets to identify trends and deliver actionable insights that improved pricing strategies and product placement.",
+      "Wrote SQL against large client datasets to build pricing-optimization and product-performance dashboards tracking key business metrics, and built predictive models surfacing key revenue drivers — translating the results into clear pricing and product recommendations.",
     highlights: [],
     capabilities: [
-      "Analytics consulting",
-      "Data visualization",
-      "Client communication",
+      "SQL & data analysis",
+      "Predictive modeling",
+      "Analytics dashboards",
       "Business decision translation",
     ],
     images: [],

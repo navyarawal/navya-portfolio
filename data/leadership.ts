@@ -38,9 +38,8 @@ export const leadership: LeadershipEntry[] = [
     role: "Director of Outreach & Coach",
     dates: "June 2024 — December 2025",
     highlights: [
-      "Built corporate partnerships that raised more than $10,000 for FLL and FTC teams",
-      "Organized STEM outreach events",
-      "Expanded community robotics programs",
+      "Built corporate partnerships through stakeholder outreach and proposals, raising more than $10,000 for FLL and FTC teams",
+      "Organized STEM outreach events to expand community robotics programs",
       "Coached three FIRST robotics teams",
     ],
     images: [
@@ -53,8 +52,8 @@ export const leadership: LeadershipEntry[] = [
     role: "President & Captain",
     dates: "October 2021 — June 2024",
     highlights: [
-      "Led a 13-member robotics team through hardware design, CAD, fabrication, and Java programming",
-      "Became Gold Division Finalists and Connect Award winners at the NorCal Regional Championships",
+      "Led a 13-member robotics team through strategy, hardware design, CAD, and fabrication — writing Java for autonomous and driver-controlled systems",
+      "Earned Gold Division Finalist and the Connect Award at the NorCal Regional Championships",
     ],
     images: [
       // EDIT: add to /public/images/leadership/ftc/
@@ -66,9 +65,9 @@ export const leadership: LeadershipEntry[] = [
     role: "Co-President & Treasurer",
     dates: "December 2022 — September 2025",
     highlights: [
-      "Managed approximately $30,000 in donations and fees",
-      "Tracked volunteer hours",
-      "Created community events for more than 1,000 students",
+      "Automated administrative workflows with a centralized tracking system for 1,000+ students, covering dues, attendance, and service hours",
+      "Managed approximately $30,000 in donations and fees while tracking participation metrics",
+      "Ran community events for more than 1,000 students",
     ],
     images: [
       // EDIT: add to /public/images/leadership/csf/
