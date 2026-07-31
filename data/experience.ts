@@ -21,10 +21,27 @@ export interface ExperienceEntry {
 
 export const experience: ExperienceEntry[] = [
   {
+    slug: "kyrah-ai",
+    org: "Kyrah.AI",
+    role: "Software Engineering Intern",
+    dates: "July 2026 — Present",
+    summary:
+      "Built and shipped user-facing features for an emotional well-being platform — wiring LLM workflows into the product and owning the evaluation loop that turns systematic response testing and user feedback into prioritized improvements.",
+    highlights: [],
+    capabilities: [
+      "Full-stack development",
+      "LLM integration",
+      "Applied AI",
+      "Evaluation & testing",
+      "Product iteration",
+    ],
+    images: [],
+  },
+  {
     slug: "neuroleap",
     org: "NeuroLeap Corp",
     role: "Data Engineering Intern",
-    dates: "January 2026 — Present",
+    dates: "January 2026 — June 2026",
     summary:
       "Developed and maintained data pipelines integrating diverse data sources, improving data accessibility and supporting machine-learning workflows for AI-driven neurodevelopmental assessment tools.",
     highlights: [
