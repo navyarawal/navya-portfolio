@@ -1,23 +1,19 @@
 # Navya Rawal — Portfolio
 
-My personal portfolio site. Case studies of the products, research, and projects I've built, plus experience and ways to get in touch.
+My portfolio, as a chip. It opens into two layers: projects and experiences.
 
-🔗 **Live:** [navya-portfolio-nine.vercel.app](https://navya-portfolio-nine.vercel.app)
+🔗 **Live:** [navyarawal.com](https://navyarawal.com)
 
-## Tech stack
+## Changing what it says
 
-- **[Next.js 16](https://nextjs.org)** (App Router) + **React 19**
-- **TypeScript**
-- **Tailwind CSS v4**
-- **Framer Motion** for animation
-- **Lucide** for icons
-- Deployed on **[Vercel](https://vercel.com)**
+Everything is in [`data/chip.ts`](data/chip.ts): projects, jobs, contact details and links. Swap a project by editing its block there.
+The résumé is `public/resume/navya-rawal-resume.pdf`; replace the file and keep the name.
 
-## Highlights
+## How it's built
 
-- Case studies for **Sunny** (NFC alarm app), the **Osteosarcoma CNN** research project, **Rookie Robotics**, and more
-- Responsive galleries with inline PDF/document viewing
-- Contact form wired up via a relay, plus structured (JSON-LD) metadata for SEO
+- **[Next.js 16](https://nextjs.org)** and **React 19**, deployed on **[Vercel](https://vercel.com)** with Vercel Web Analytics
+- `components/chip/Chip.tsx` is the page and the plain-text datasheet
+- `components/chip/engine.js` draws the chip (a WebGL shader with SVG on top) and runs its motion
 
 ## Running locally
 

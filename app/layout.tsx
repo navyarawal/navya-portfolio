@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
-import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/data/site";
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -19,7 +12,9 @@ export const metadata: Metadata = {
   keywords: [
     "Navya Rawal",
     "UCLA",
-    "Math and Computer Science",
+    "Electrical Engineering",
+    "Computer Science",
+    "Embedded Systems",
     "Data Engineering",
     "Artificial Intelligence",
     "Robotics",
@@ -55,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#fdfcf9",
+  themeColor: "#eceeef",
 };
 
 // Structured data for search engines — helps Google associate the domain
@@ -69,7 +64,7 @@ const personJsonLd = {
   url: site.url,
   email: `mailto:${site.email}`,
   image: `${site.url}/images/navya-photo.jpg`,
-  jobTitle: "Mathematics & Computer Science Student",
+  jobTitle: "Electrical Engineering & Computer Science Student",
   description: site.description,
   affiliation: {
     "@type": "CollegeOrUniversity",
@@ -110,19 +105,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-paper text-ink">
+    <html lang="en">
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2 focus:rounded-full focus:text-sm focus:font-semibold"
-        >
-          Skip to content
-        </a>
         {children}
+        <Analytics />
       </body>
     </html>
   );

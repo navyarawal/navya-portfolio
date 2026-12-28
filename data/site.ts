@@ -3,13 +3,13 @@
 
 export const site = {
   name: "Navya Rawal",
-  tagline: "Math + Computer Science, UCLA",
+  tagline: "Electrical Engineering + Computer Science, UCLA",
   // Short, punchy hero line — shown big on the homepage. Keep it tight.
   heroLine: "I build products that leave the lab and my ideas outgrow my computer.",
   positioning:
-    "I'm a Math and Computer Science student building at the intersection of AI, data, robotics, and meaningful real-world impact.",
+    "I'm an Electrical Engineering and Computer Science student building at the intersection of AI, data, robotics, and meaningful real-world impact.",
   description:
-    "I'm a Math and Computer Science student at UCLA working across data engineering, artificial intelligence, robotics, entrepreneurship, research, and community impact.",
+    "Electrical Engineering and Computer Science at UCLA. Open the chip to see my projects and where I've worked.",
   url: "https://navyarawal.com", // EDIT: replace with final deployed domain
   email: "navyarawal@g.ucla.edu",
   linkedin: "https://www.linkedin.com/in/navya-rawal/",

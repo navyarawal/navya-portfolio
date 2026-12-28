@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
+// a little chip: copper pins behind a dark square
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -13,40 +14,29 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#3d6bf6",
-          borderRadius: 40,
           position: "relative",
+          background: "#eceeef",
         }}
       >
+        {[47.8, 81.6, 115.3].map((at) => (
+          <div key={at} style={{ display: "flex", position: "absolute", left: 11.3, top: at, width: 157.5, height: 16.9, background: "#ad6335" }} />
+        ))}
+        {[47.8, 81.6, 115.3].map((at) => (
+          <div key={at} style={{ display: "flex", position: "absolute", top: 11.3, left: at, height: 157.5, width: 16.9, background: "#ad6335" }} />
+        ))}
         <div
           style={{
-            position: "absolute",
-            top: 22,
-            right: 22,
-            width: 34,
-            height: 34,
-            borderRadius: 34,
-            background: "#ffab1f",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: 22,
-            left: 22,
-            width: 26,
-            height: 26,
-            borderRadius: 26,
-            background: "#ff6452",
-          }}
-        />
-        <div
-          style={{
-            fontFamily: "sans-serif",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 123.8,
+            height: 123.8,
+            borderRadius: 16.9,
+            background: "#26282a",
+            color: "#eceeef",
+            fontSize: 67.5,
             fontWeight: 700,
-            fontSize: 90,
-            color: "#fdfcf9",
-            letterSpacing: -4,
+            position: "relative",
           }}
         >
           NR
