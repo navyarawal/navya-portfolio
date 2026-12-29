@@ -15,7 +15,6 @@
   --ink: #1c1e20;
   --soft: #62676c;
   --cu: #ad6335;
-  --led: #29d17c;
   --sans: 'Hanken Grotesk', system-ui, sans-serif;
 }
 * {
@@ -48,8 +47,7 @@ button {
 }
 .carded .net:not(#ct),
 .carded #lid,
-.carded #side,
-.carded .led {
+.carded #side {
   opacity: 0 !important;
   pointer-events: none;
 }
@@ -65,32 +63,15 @@ button {
 #stage:not(.stacked) #tiers * {
   pointer-events: none !important;
 }
-.stacked .led,
-.stacked .boot {
-  display: none;
-}
-.link,
-.led,
-.boot {
+.link {
   transition: opacity 0.3s;
 }
-.demo .link,
-.demo .led,
-.demo .boot {
+.demo .link {
   opacity: 0 !important;
   pointer-events: none;
 }
 .demo .link * {
   pointer-events: none !important;
-}
-.carded .boot {
-  opacity: 0;
-}
-.boot {
-  font-size: 13px;
-  fill: var(--soft);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
 }
 .tier {
   cursor: pointer;
@@ -324,22 +305,6 @@ a:hover .w {
 }
 #stage:not(.opened) .blk {
   pointer-events: none;
-}
-.led {
-  animation: beat 2.4s infinite;
-  fill: var(--led);
-  transition: fill 0.3s;
-}
-@keyframes beat {
-  0%,
-  55%,
-  100% {
-    opacity: 0.08;
-  }
-  60%,
-  80% {
-    opacity: 1;
-  }
 }
 .corner {
   position: fixed;

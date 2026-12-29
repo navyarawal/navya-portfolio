@@ -173,9 +173,7 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
     REST = portrait ? { x: -128, y: 335, s: 0.42 } : { x: -395, y: 232, s: 0.74 };
     REST2 = portrait ? { x: -24, y: 330, s: 0.48 } : { x: 395, y: 222, s: 0.72 };
     S.setAttribute('viewBox', portrait ? '-205 -400 410 800' : '-520 -340 1040 680');
-    const LX = portrait ? -165 : -205,
-      LY = portrait ? -165 : -205;
-    S.dataset.led = LX + ',' + LY;
+    if (view == -9 && !calm && gl) S.classList.add('demo');
     const tag = (l) => {
       const [x, y] = at((l ? 96 : 76) * KO, -(l ? 96 : 76) * KO, l ? 16 : LIFT + 20);
       return net(
@@ -198,8 +196,7 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
           return `<g class="tog" role="button" tabindex="0" aria-label="${n.w}${n.sub == ABOUT ? ': ' + ABOUT.join(', ') : ''}">${w}</g>${(n.sub || []).map((s, j) => (typeof s == 'string' ? txt(x, y + (portrait ? -(n.sub.length - j) * 20 - 4 : 23 + j * 20), a, s, 'sub') : `<a class="way" href="${s[1]}" ${ext(s[1])}>${txt(x, y + 25 + j * 23, a, s[0], 'sub')}</a>`)).join('')}`;
         }),
       ).join('') +
-      `<g id="lay"></g><g class="net" id="ct"></g><g class="led" transform="translate(${LX} ${LY - 4})" pointer-events="none"><circle r="20" opacity=".55" filter="url(#bs)"/><rect x="-5.500" y="-5" width="11" height="8.500" rx="2"/><rect x="-3" y="-3" width="6" height="4.500" rx="2" fill="#fff" filter="url(#b2)"/></g>
- <text class="boot" x="${portrait ? LX : LX + 24}" y="${portrait ? LY + 28 : LY + 1}" text-anchor="${portrait ? 'middle' : 'start'}">boot ${String(boots).padStart(3, '0')}<title>times you’ve been here</title></text><g id="blks"></g>
+      `<g id="lay"></g><g class="net" id="ct"></g><g id="blks"></g>
  <rect class="hit" id="lid" role="button" tabindex="0" aria-label="Open the chip" aria-expanded="false" x="-100" y="-104" width="200" height="206"/>
  <g id="side" role="button" tabindex="-1"><text x="${REST2.x}" y="${REST2.y + (portrait ? 56 : 74)}" text-anchor="middle"></text><rect class="hit" x="-80" y="-80" width="160" height="160" transform="translate(${REST2.x} ${REST2.y}) rotate(9) scale(${REST2.s} ${REST2.s * C})"/></g>
  <g id="tiers">${tag(0)}${tag(1)}<polygon class="hit" id="lid2" points="${plate(95, 2 * LIFT + 86)}"/>${[1, 0].map((l) => `<polygon class="hit plate" data-l="${l}" role="button" tabindex="-1" aria-label="${NAMES[l]}: ${SUBS[l]}" points="${plate(l ? 104 : 78, l ? 14 : LIFT + 18)}"/>`).join('')}</g>`;
@@ -265,11 +262,15 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
     if (v == -9) {
       const [l, i] = route();
       go(l, false, true);
-      if (l < 0) hello();
+      if (l < 0) {
+        if (!calm && gl) S.classList.add('demo'); // nothing but the chip until it has opened and closed
+        later(() => show(true), 350);
+      }
       G.t = l < 0 ? 0 : 1;
       if (i >= 0) card(i, true);
     } else {
       go(v, false, true);
+      if (v < 0) light(-1);
       if (c >= 0) card(c, true);
     }
     size();
@@ -456,13 +457,16 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
       g.classList.toggle('act', i == j);
     });
   }
-  // Once per page load, if nobody has touched anything for a moment, the chip opens to show both layers, then closes again.
+  // Once per page load the chip opens to show both layers, then closes again. It is the first thing that happens,
+  // with the links following it. Someone who lands on a card sees it later, after closing the chip and going idle.
   let moved = -1e4,
     shown = false,
     demo = false;
-  function show() {
-    if (calm || shown || view >= 0) return;
-    if (document.hidden || $('#list').open || performance.now() - moved < 1800) return later(show, 900);
+  function show(first) {
+    if (calm || !gl) return first && hello();
+    if (shown || view >= 0) return;
+    if (!ready || document.hidden || $('#list').open || (!first && performance.now() - moved < 1800))
+      return later(() => show(first), first ? 100 : 900);
     shown = demo = true;
     S.classList.add('demo');
     G.vt = 1;
@@ -474,24 +478,16 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
       $$('.tier').forEach((g) => g.classList.remove('on'));
       G.vt = G.ty = 0;
       wake();
-    }, 4000);
-    later(() => S.classList.remove('demo'), 4900);
+    }, first ? 3200 : 4000);
+    later(() => {
+      S.classList.remove('demo');
+      if (first) hello();
+    }, first ? 4000 : 4900);
   }
   for (const e of ['pointermove', 'pointerdown', 'keydown']) on(window, e, () => (moved = performance.now()), { passive: true });
-  // how many times this visitor has been here; kept only in their own browser
-  let boots = 1;
-  try {
-    boots = +localStorage.boots || 0;
-    if (!sessionStorage.boot || !boots) {
-      localStorage.boots = ++boots;
-      sessionStorage.boot = 1;
-    }
-  } catch {
-    boots = boots || 1;
-  }
   function hello() {
     intro = true;
-    grow('.link', 500);
+    grow('.link', 200);
     later(() => {
       intro = false;
       light(act);
@@ -505,7 +501,6 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
       g.classList.toggle('act', i == j);
       if (portrait) g.classList.toggle('on', i == j);
     });
-    document.documentElement.style.setProperty('--led', items()[i].color);
     wake();
   }
   function place() {
@@ -526,7 +521,7 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
     demo = false;
     S.classList.remove('demo');
     intro = false;
-    if (v < 0) later(show, 5000);
+    if (v < 0 && was != -9) later(show, 5000);
     G.hov = 0;
     if (isOpen) {
       cur = v;
@@ -567,7 +562,6 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
       if (kb) $$('.plate')[1].focus();
     } else {
       if (was != -9) later(() => light(act), 650);
-      document.documentElement.style.removeProperty('--led');
       if (kb) L.focus();
     }
     if (!kb && was != -9) document.activeElement?.blur?.();
@@ -833,7 +827,7 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
   /* ---------- the chip itself, ray-marched ---------- */
   const FS = `#version 300 es
 precision highp float;out vec4 o;
-uniform float C,S,uFlat,uTop,uW,uPr,uPz,uAS,uBS,uLodF;uniform mat2 uY,uAY,uBY;uniform vec3 uAP,uBP,uSide;uniform vec2 uR;uniform float uU,uK,uT,uLS,uAA,uLodD,uLodE;uniform vec3 uLP;uniform mat3 uLR;uniform vec2 uM,uPan;uniform vec2 uLed;uniform float uB[10];uniform vec4 uQ[10];uniform sampler2D uD,uE,uF;
+uniform float C,S,uFlat,uTop,uW,uPr,uPz,uAS,uBS,uLodF;uniform mat2 uY,uAY,uBY;uniform vec3 uAP,uBP,uSide;uniform vec2 uR;uniform float uU,uK,uT,uLS,uAA,uLodD,uLodE;uniform vec3 uLP;uniform mat3 uLR;uniform vec2 uM,uPan;uniform float uB[10];uniform vec4 uQ[10];uniform sampler2D uD,uE,uF;
 float rb(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
 float sg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
 float pins(vec3 p){vec2 q=abs(p.x)>abs(p.y)?vec2(p.y,abs(p.x)):vec2(p.x,abs(p.y));q.x-=10.+20.*clamp(floor((q.x)/20.),-4.,3.);
@@ -853,7 +847,6 @@ vec2 map(vec3 p){vec3 q=loc(p);vec2 r=vec2(1e5,0);
  if(uT>0.){vec3 a=locA(p);r=un(r,vec2(rb(a-vec3(0,0,15.3),vec3(76,76,1.2),.3)*uAS,3));r=un(r,vec2(rb(locB(p)-vec3(0,0,12.7),vec3(76,76,1.3),.3)*uBS,8));
   if(uPr>0.){vec2 v=abs(q.xy);v=v.x>v.y?v:v.yx;v.y-=22.667+45.333*clamp(floor(v.y/45.333),0.,1.);vec2 e=vec2(length(v-vec2(68,0))-uPr,abs(q.z-14.-uPz*.5)-uPz*.5);r=un(r,vec2((min(max(e.x,e.y),0.)+length(max(e,0.)))*uK,7));}}
  r=un(r,vec2(lidD(p),5));
- vec3 l=p-vec3(uLed,0);r=un(r,vec2(rb(l-vec3(0,0,3.4),vec3(6.5,5.6,3.4),1.),6));r=un(r,vec2(rb(vec3(abs(l.x)-9.,l.y,l.z-3.4),vec3(2.7,6.2,3.6),1.),2));
  return un(r,vec2(p.z,0));}
 vec3 nor(vec3 p){vec2 e=vec2(.12,-.12);return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x);}
 float sh(vec3 p,vec3 l){FB=60.;float r=1.,t=1.5;for(int i=0;i<34;i++){float h=map(p+l*t).x;r=min(r,.5+.5*h/(.30*t));if(r<0.)break;t+=clamp(h,2.,16.);if(t>330.)break;}r=max(r,0.);return r*r*(3.-2.*r);}
@@ -868,7 +861,7 @@ vec3 env(vec3 p,vec3 r,float g){vec3 c=mix(vec3(.10,.105,.115),vec3(.62,.64,.67)
 vec3 bgc(){return pow(vec3(${[0xec, 0xee, 0xef].map((v) => (v / 255).toFixed(4)).join()}),vec3(2.2));}
 vec3 shadePix(vec2 f){FB=12.;vec2 s=(f-.5*uR)*uU+uPan;
  vec2 ls=vec2(uLP.x,uLP.y*C+uLP.z*S);
- if(uFlat>.5&&max(abs(s.x),abs(s.y))>112.*uK+95.&&length(s-uSide.xy)>uSide.z&&length(s-ls)>135.*uLS+70.+uLP.z&&length(s-vec2(uLed.x,uLed.y*C))>50.)return bgc();
+ if(uFlat>.5&&max(abs(s.x),abs(s.y))>112.*uK+95.&&length(s-uSide.xy)>uSide.z&&length(s-ls)>135.*uLS+70.+uLP.z)return bgc();
  vec3 d=vec3(0,S,-C),ro=vec3(s.x,0,0)+s.y*vec3(0,C,S);ro-=d*((uTop-ro.z)/C);
  float t=0.,tg=ro.z/C;vec2 h=vec2(0);bool hit=false;
  for(int i=0;i<130;i++){h=map(ro+d*t);if(h.x<.04){hit=true;break;}t+=h.x*.92;if(t>tg)break;}
@@ -1046,8 +1039,6 @@ void main(){vec2 f=gl_FragCoord.xy;vec3 c=vec3(0);if(uAA>.5){for(int i=0;i<4;i++
     gl.uniform1f(U.uPz, lf / K);
     gl.uniformMatrix3fv(U.uLR, false, [ca, sa, 0, -sa * cb, ca * cb, sb, sa * sb, -ca * sb, cb]);
     gl.uniform2f(U.uM, G.mx, G.my);
-    const L = S.dataset.led.split(',');
-    gl.uniform2f(U.uLed, +L[0] - Math.max(G.off, v * 1.6) * 340, -L[1] / C);
     gl.uniform1fv(U['uB[0]'], G.b);
     gl.uniform1f(U.uAA, aa ? 1 : 0);
     const lod = (n, w) => Math.max(0, Math.log2((n / w) * unit) - (aa ? 0.8 : 0.2));

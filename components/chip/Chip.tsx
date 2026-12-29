@@ -73,17 +73,6 @@ export function Chip() {
       <noscript>
         <style>{`#list{display:block;position:fixed;inset:0;overflow:auto;z-index:9}#back{display:none}`}</style>
       </noscript>
-
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-        <defs>
-          <filter id="bs" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="9" />
-          </filter>
-          <filter id="b2" x="-60%" y="-60%" width="220%" height="220%">
-            <feGaussianBlur stdDeviation="1.2" />
-          </filter>
-        </defs>
-      </svg>
     </main>
   );
 }
