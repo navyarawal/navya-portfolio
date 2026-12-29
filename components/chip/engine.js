@@ -442,20 +442,43 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
     };
   const grow = (c, wait) => $$(c).forEach((g, i) => later(() => g.classList.add('on'), wait + i * 110));
   /* Closed, on a computer: only short stubs of copper show. Links appear
-   1) once when the page loads, 2) one at a time, whichever the cursor is nearest,
-   3) all together when the cursor is on the chip. Touch screens always show them. */
+   1) once when the page loads, 2) one at a time, when the cursor comes within NEAR of a stub. The link then
+   stays while the cursor follows its line out to the word. Touch screens always show them. */
   let intro = false;
-  const ALL = 9,
+  const NEAR = 60,
     touchy = () => portrait || matchMedia('(hover:none)').matches;
   function light(i) {
     act = i;
     if (view >= 0) return;
-    const all = intro || i == ALL || touchy();
+    const all = intro || touchy();
     $$('.link').forEach((g, j) => {
       g.classList.add('stub');
       if (!intro || i == j) g.classList.toggle('on', all || i == j);
       g.classList.toggle('act', i == j);
     });
+  }
+  function near(x, y) {
+    let b = -1,
+      bd = NEAR;
+    const nets = $$('.link'),
+      dist = (g, a) => {
+        const p = g.querySelector('path').getPointAtLength(a);
+        return Math.hypot(p.x - x, p.y - y);
+      };
+    nets.forEach((g, i) => {
+      const d = dist(g, 20);
+      if (d < bd) {
+        bd = d;
+        b = i;
+      }
+    });
+    if (b >= 0 || act < 0) return b;
+    const g = nets[act],
+      t = g.querySelector('.t').getBBox(),
+      m = 26;
+    if (x > t.x - m && x < t.x + t.width + m && y > t.y - m && y < t.y + t.height + m) return act;
+    for (let a = g.querySelector('path').getTotalLength(); a > 0; a -= 12) if (dist(g, a) < 32) return act;
+    return -1;
   }
   // Once per page load the chip opens to show both layers, then closes again. It is the first thing that happens,
   // with the links following it. Someone who lands on a card sees it later, after closing the chip and going idle.
@@ -596,17 +619,7 @@ export function startChip({ PROJECTS, WORK, ABOUT, CONTACT, LINKS, ETCH }) {
     G.ly = Math.max(-1, Math.min(1, -y / 320));
     wake();
     if (view >= 0 || portrait) return;
-    let b = -1,
-      bd = 9;
-    if (Math.abs(x) < 118 && Math.abs(y + 4) < 106) return act != ALL && light(ALL);
-    NETS.forEach((n, i) => {
-      let d = Math.abs(Math.atan2(n.l[2], n.l[1]) - Math.atan2(y, x));
-      d = Math.min(d, 2 * Math.PI - d);
-      if (d < bd) {
-        bd = d;
-        b = i;
-      }
-    });
+    const b = near(x, y);
     if (act != b) light(b);
   });
   on(document.documentElement, 'pointerleave', () => {
@@ -877,7 +890,8 @@ vec3 shadePix(vec2 f){FB=12.;vec2 s=(f-.5*uR)*uU+uPan;
  else if(m<2.5){f0=vec3(.70,.71,.72);alb=vec3(0);g=.22;n=normalize(n+.02*(vec3(ns(p.xy*.5),ns(p.xy*.5+9.),.5)-.5));}
  else if(m<4.5){f0=vec3(1.,.76,.38);alb=vec3(0);g=.2;em=vec3(.12,.08,.02);}
  else if(m<5.5){vec3 q=transpose(uLR)*(p-uLP)/uLS;vec3 b=vec3(ns(q.xy*2.6),ns(q.xy*2.6+31.),.5)-.5;n=normalize(n+uLR*b*.075);alb=vec3(.006,.0063,.0072);
-  if(q.z>11.5){float e=textureLod(uE,vec2(q.x,-q.y)/190.+.5,uLodE+.3).r;alb=mix(alb,vec3(.24,.245,.25),e*.9);f0=mix(f0,vec3(.02),e);g=mix(g,.8,e);}}
+  if(q.z>11.5){float e=textureLod(uE,vec2(q.x,-q.y)/190.+.5,uLodE+.3).r;if(q.y<-55.){alb=mix(alb,vec3(.24,.245,.25),e*.9);f0=mix(f0,vec3(.02),e);g=mix(g,.8,e);}
+   else{alb=mix(alb,vec3(.80),e);f0=mix(f0,vec3(.04),e);g=mix(g,.6,e);em=vec3(.14)*e;}}} // the name, in bright white
  else{alb=vec3(.86,.87,.84);g=.3;}
  float a=ao(p,n),q=sh(p+n*.25,L),nl=max(dot(n,L),0.),nv=max(dot(n,-d),0.);vec3 r=reflect(d,n),F=f0+(max(vec3(1.-g),f0)-f0)*pow(1.-nv,5.);
  vec3 e=env(p,r,g);if(film>0.){float ph=dot(p.xy,vec2(.012,.017))/uK+uM.x*1.2+uM.y*.7;e*=mix(vec3(1),.55+.75*cos(6.283*(ph*.35+vec3(0.,.33,.67))),film);}
