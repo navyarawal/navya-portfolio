@@ -40,6 +40,7 @@ export const PROJECTS: Block[] = [
     about:
       'An AI agent that helps run VEX robotics tournaments. It pulls in live event data, repairs the schedule when it breaks, and has a tool for each of four roles. I built it on my own.',
     stack: 'Palantir Foundry, AIP, RobotEvents API',
+    links: { demo: 'https://youtu.be/m1mBAiaWj4M' },
   },
   {
     title: 'PhosphoBuddy',
