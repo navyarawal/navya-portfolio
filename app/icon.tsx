@@ -32,7 +32,7 @@ export default function Icon() {
             height: 22,
             borderRadius: 3,
             background: "#26282a",
-            color: "#eceeef",
+            color: "#fbfbfc",
             fontSize: 12,
             fontWeight: 700,
             position: "relative",

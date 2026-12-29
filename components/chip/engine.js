@@ -858,7 +858,7 @@ vec3 env(vec3 p,vec3 r,float g){vec3 c=mix(vec3(.10,.105,.115),vec3(.62,.64,.67)
  if(r.z>.02){vec2 h=p.xy+r.xy*(max(420.,p.z+160.)-p.z)/r.z;vec2 a=abs(h-vec2(-105.+uM.x*110.,385.+uM.y*50.))-vec2(110,60);float e=18.+g*230.;float k=(1.-smoothstep(-e*.5,e,a.x))*(1.-smoothstep(-e*.5,e,a.y));c+=vec3(2.1,2.06,2.)*k*mix(1.,1.25,g);
   vec2 b=abs(h-vec2(430.,60.))-vec2(40,330);c+=vec3(.8,.87,1.)*(1.-smoothstep(-e*.3,e*.8,b.x))*(1.-smoothstep(-e,e,b.y));}
  return c;}
-vec3 bgc(){return pow(vec3(${[0xec, 0xee, 0xef].map((v) => (v / 255).toFixed(4)).join()}),vec3(2.2));}
+vec3 bgc(){return pow(vec3(${[0xfb, 0xfb, 0xfc].map((v) => (v / 255).toFixed(4)).join()}),vec3(2.2));}
 vec3 shadePix(vec2 f){FB=12.;vec2 s=(f-.5*uR)*uU+uPan;
  vec2 ls=vec2(uLP.x,uLP.y*C+uLP.z*S);
  if(uFlat>.5&&max(abs(s.x),abs(s.y))>112.*uK+95.&&length(s-uSide.xy)>uSide.z&&length(s-ls)>135.*uLS+70.+uLP.z)return bgc();
@@ -884,7 +884,7 @@ vec3 shadePix(vec2 f){FB=12.;vec2 s=(f-.5*uR)*uU+uPan;
  vec3 col=alb*(nl*q*1.75+(.42+.3*n.z)*a)+e*F*mix(.35,1.,a)*mix(.55,1.,q)+em;
  return col;}
 void main(){vec2 f=gl_FragCoord.xy;vec3 c=vec3(0);if(uAA>.5){for(int i=0;i<4;i++)c+=min(shadePix(f+vec2(i&1,i>>1)*.5-.25+vec2(.12,-.12)*(i==0||i==3?1.:-1.)),1.6);c/=4.;}else c=shadePix(f);
- c=mix(c,1.-exp(-c*1.6),smoothstep(.87,1.6,max(c.r,max(c.g,c.b))));o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1);}`;
+ c=mix(c,1.-exp(-c*1.6),smoothstep(.98,1.6,max(c.r,max(c.g,c.b))));o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2)),1);}`;
   const cv = $('#gl'),
     gl = cv.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: false });
   const G = {

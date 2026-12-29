@@ -11,7 +11,7 @@
   src: url('./fonts/hanken-grotesk.woff2') format('woff2');
 }
 :root {
-  --bg: #eceeef;
+  --bg: #fbfbfc;
   --ink: #1c1e20;
   --soft: #62676c;
   --cu: #ad6335;

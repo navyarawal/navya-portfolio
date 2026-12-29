@@ -10,7 +10,7 @@ const pins = [0, 1, 2, 3, 4, 5, 6, 7];
 export default function OpengraphImage() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", background: "#eceeef", position: "relative" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#fbfbfc", position: "relative" }}>
         <div style={{ display: "flex", position: "absolute", left: 0, top: 262, width: 440, height: 7, background: "#ad6335" }} />
         <div style={{ display: "flex", position: "absolute", left: 760, top: 362, width: 440, height: 7, background: "#ad6335" }} />
         {pins.map((i) => (

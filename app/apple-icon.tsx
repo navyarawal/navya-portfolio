@@ -15,7 +15,7 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
-          background: "#eceeef",
+          background: "#fbfbfc",
         }}
       >
         {[47.8, 81.6, 115.3].map((at) => (
@@ -33,7 +33,7 @@ export default function AppleIcon() {
             height: 123.8,
             borderRadius: 16.9,
             background: "#26282a",
-            color: "#eceeef",
+            color: "#fbfbfc",
             fontSize: 67.5,
             fontWeight: 700,
             position: "relative",

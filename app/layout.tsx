@@ -50,7 +50,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#eceeef",
+  themeColor: "#fbfbfc",
 };
 
 // Structured data for search engines — helps Google associate the domain
